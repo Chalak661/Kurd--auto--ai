@@ -9,14 +9,17 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
-import java.util.LinkedHashMap;
+import android.content.res.ColorStateList;
 
 public class MainActivity extends Activity {
 
-    int gold = Color.rgb(190, 145, 35);
-    int dark = Color.rgb(42, 42, 42);
-    int cream = Color.rgb(250, 247, 239);
-    int gray = Color.rgb(110, 110, 110);
+    final int BG = Color.rgb(12, 14, 17);
+    final int CARD = Color.rgb(27, 30, 35);
+    final int GOLD = Color.rgb(220, 177, 75);
+    final int WHITE = Color.WHITE;
+    final int GRAY = Color.rgb(175, 180, 190);
+    final int GREEN = Color.rgb(35, 155, 75);
+    final int RED = Color.rgb(190, 45, 55);
 
     LinearLayout root;
     EditText problemInput;
@@ -42,19 +45,25 @@ public class MainActivity extends Activity {
     String[] descriptions = {
         "بەشی سەرەکی مەکینەیە. شەش سیلەندەری V6 لەخۆ دەگرێت.",
         "لەسەر بلۆکی مەکینە دادەنرێت و ڤاڵڤ و بەشەکانی تێدایە.",
-        "بەرهەمهێنانی جرقە بۆ سووتاندنی تێکەڵەی هەوا و بەنزین.",
+        "جرقە بۆ سووتاندنی تێکەڵەی هەوا و بەنزین دروست دەکات.",
         "کارەبای پێویست بۆ بۆجی دابین دەکات.",
-        "بەنزین بە ڕێژەی دیاریکراو دەخاتە ناو سیلەندەر.",
-        "ڕێژەی هاتنی هەوا بۆ ناو مەکینە کۆنترۆڵ دەکات.",
-        "خۆڵ و تۆزی هەوای هاتوو بۆ مەکینە دەگرێت.",
-        "ڕۆن بۆ پارچە جووڵاوەکانی مەکینە دابەش دەکات.",
-        "ئاو/ساردکەرەوە لە سیستەمەکەدا دەگەڕێنێت.",
-        "یارمەتی ساردکردنەوەی شلەی ساردکەرەوە دەدات.",
-        "کارەبا بۆ سیستەمی ئۆتۆمبێل و باتری دابین دەکات.",
-        "جووڵەی پیستۆنەکان دەگوازێتەوە بۆ جووڵەی سوڕان.",
-        "کاتی کردنەوە و داخستنی ڤاڵڤەکان ڕێک دەخات.",
-        "هێزی مەکینە بۆ بەشە جیاوازەکان دەگوازێتەوە.",
-        "پلەی گەرمی مەکینە لە ئاستێکی گونجاو ڕادەگرێت."
+        "بەنزین دەخاتە ناو سیلەندەر.",
+        "ڕێژەی هاتنی هەوا کۆنترۆڵ دەکات.",
+        "خۆڵ و تۆزی هەوا دەگرێت.",
+        "ڕۆن بۆ پارچەکانی مەکینە دابەش دەکات.",
+        "شلەی ساردکەرەوە دەگەڕێنێت.",
+        "یارمەتی ساردکردنەوەی مەکینە دەدات.",
+        "کارەبا بۆ ئۆتۆمبێل دابین دەکات.",
+        "جووڵەی پیستۆنەکان دەگوازێتەوە.",
+        "کاتی کردنەوەی ڤاڵڤەکان ڕێک دەخات.",
+        "هێزی مەکینە بۆ بەشەکان دەگوازێتەوە.",
+        "پلەی گەرمی مەکینە ڕادەگرێت."
+    };
+
+    String[] icons = {
+        "⚙️", "🔩", "⚡", "🔌", "💉",
+        "🌬️", "🌀", "🛢️", "💧", "🌡️",
+        "🔋", "⚙️", "🔧", "🔗", "❄️"
     };
 
     @Override
@@ -63,22 +72,22 @@ public class MainActivity extends Activity {
         showHome();
     }
 
-    GradientDrawable background(int color, int border) {
+    GradientDrawable shape(int color, int stroke, int radius) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(color);
-        d.setCornerRadius(25);
-        d.setStroke(2, border);
+        d.setCornerRadius(radius);
+        if (stroke != 0) d.setStroke(2, stroke);
         return d;
     }
 
-    TextView makeText(String value, int size, int color) {
+    TextView text(String value, int size, int color) {
         TextView t = new TextView(this);
         t.setText(value);
         t.setTextSize(size);
         t.setTextColor(color);
         t.setGravity(Gravity.CENTER);
         t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        t.setPadding(12, 12, 12, 12);
+        t.setPadding(10, 10, 10, 10);
         t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         return t;
     }
@@ -86,113 +95,185 @@ public class MainActivity extends Activity {
     void setup(String title) {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(18, 12, 18, 22);
-        page.setBackgroundColor(Color.WHITE);
+        page.setPadding(16, 12, 16, 24);
+        page.setBackgroundColor(BG);
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
+        scroll.setBackgroundColor(BG);
         scroll.addView(page);
-        scroll.setBackgroundColor(Color.WHITE);
-        setContentView(scroll);
 
+        setContentView(scroll);
         root = page;
 
-        TextView logo = makeText("KURD AUTO AI", 27, gold);
+        TextView logo = text("KURD AUTO AI", 27, GOLD);
+        logo.setLetterSpacing(0.12f);
         root.addView(logo);
 
-        TextView subtitle = makeText(title, 18, dark);
+        TextView subtitle = text(title, 17, WHITE);
         root.addView(subtitle);
 
-        View line = new View(this);
-        line.setBackgroundColor(gold);
-        LinearLayout.LayoutParams lp =
-            new LinearLayout.LayoutParams(-1, 3);
-        lp.setMargins(0, 8, 0, 12);
-        root.addView(line, lp);
-    }
-
-    void addButton(String label, Runnable action) {
-        Button b = new Button(this);
-        b.setText(label);
-        b.setTextColor(dark);
-        b.setTextSize(16);
-        b.setAllCaps(false);
-        b.setGravity(Gravity.CENTER);
-        b.setBackground(background(cream, gold));
-
-        LinearLayout.LayoutParams p =
-            new LinearLayout.LayoutParams(-1, 62);
-        p.setMargins(0, 7, 0, 7);
-        root.addView(b, p);
-
-        b.setOnClickListener(v -> action.run());
-    }
-
-    void addSection(String title) {
-        TextView t = makeText(title, 20, gold);
-        root.addView(t);
+        LinearLayout flag = new LinearLayout(this);
+        flag.setOrientation(LinearLayout.HORIZONTAL);
+        flag.setGravity(Gravity.CENTER);
+        int[] colors = {RED, WHITE, GREEN};
+        for (int c : colors) {
+            View v = new View(this);
+            v.setBackgroundColor(c);
+            LinearLayout.LayoutParams p =
+                new LinearLayout.LayoutParams(65, 4);
+            p.setMargins(3, 8, 3, 12);
+            flag.addView(v, p);
+        }
+        root.addView(flag);
     }
 
     void addCard(String title, String description) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(12, 12, 12, 12);
-        card.setBackground(background(cream, gold));
+        card.setPadding(14, 14, 14, 14);
+        card.setBackground(shape(CARD, GOLD, 24));
 
-        TextView heading = makeText(title, 19, gold);
-        TextView body = makeText(description, 15, dark);
+        TextView heading = text(title, 19, GOLD);
+        TextView body = text(description, 15, WHITE);
 
         card.addView(heading);
         card.addView(body);
 
         LinearLayout.LayoutParams p =
             new LinearLayout.LayoutParams(-1, -2);
-        p.setMargins(0, 8, 0, 8);
+        p.setMargins(0, 9, 0, 9);
         root.addView(card, p);
     }
+
+    void section(String title) {
+        TextView t = text(title, 21, GOLD);
+        t.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        root.addView(t);
+    }
+
+    void addButton(String label, Runnable action) {
+        LinearLayout b = new LinearLayout(this);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(12, 14, 12, 14);
+        b.setBackground(shape(CARD, GOLD, 20));
+
+        TextView t = text(label, 17, WHITE);
+        b.addView(t);
+
+        LinearLayout.LayoutParams p =
+            new LinearLayout.LayoutParams(-1, -2);
+        p.setMargins(0, 7, 0, 7);
+        root.addView(b, p);
+
+        b.setOnClickListener(v -> action.run());
+    }
+
+    void addImage() {
+        int id = getResources().getIdentifier(
+            "jeep_2007",
+            "drawable",
+            getPackageName()
+        );
+
+        if (id != 0) {
+            ImageView image = new ImageView(this);
+            image.setImageResource(id);
+            image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            image.setBackground(shape(CARD, GOLD, 25));
+            image.setPadding(5, 5, 5, 5);
+
+            LinearLayout.LayoutParams p =
+                new LinearLayout.LayoutParams(-1, 240);
+            p.setMargins(0, 10, 0, 12);
+            root.addView(image, p);
+        } else {
+            TextView placeholder = text(
+                "🚙\nJeep Grand Cherokee Laredo\n2007 • Dark Petroleum",
+                22, GOLD
+            );
+            placeholder.setBackground(shape(CARD, GOLD, 25));
+
+            LinearLayout.LayoutParams p =
+                new LinearLayout.LayoutParams(-1, 190);
+            p.setMargins(0, 10, 0, 12);
+            root.addView(placeholder, p);
+        }
+    }
+
+    void addTile(String icon, String title, Runnable action) {
+        LinearLayout tile = new LinearLayout(this);
+        tile.setOrientation(LinearLayout.VERTICAL);
+        tile.setGravity(Gravity.CENTER);
+        tile.setPadding(8, 15, 8, 15);
+        tile.setBackground(shape(CARD, GOLD, 22));
+
+        TextView symbol = text(icon, 37, GOLD);
+        TextView name = text(title, 15, WHITE);
+
+        tile.addView(symbol);
+        tile.addView(name);
+
+        GridLayout.LayoutParams p =
+            new GridLayout.LayoutParams();
+        p.width = 0;
+        p.height = 125;
+        p.columnSpec = GridLayout.spec(
+            GridLayout.UNDEFINED, 1f
+        );
+        p.setMargins(5, 5, 5, 5);
+
+        tile.setOnClickListener(v -> action.run());
+        grid.addView(tile, p);
+    }
+
+    GridLayout grid;
 
     void showHome() {
         setup("سیستەمی زیرەکی ئۆتۆمبێل");
 
         addCard(
-            "🚙  JEEP GRAND CHEROKEE",
-            "LAREDO • MODEL 2007\n3.7L V6 • 6 CYLINDERS\nڕەنگ: نەوتی تۆخ"
+            "JEEP GRAND CHEROKEE LAREDO",
+            "MODEL 2007  •  3.7L V6\n6 CYLINDERS  •  DARK PETROLEUM"
         );
 
-        TextView car = makeText(
-            "🚘\nوێنەی Jeep Grand Cherokee Laredo 2007\nDark Petroleum",
-            20, gold
-        );
-        car.setBackground(background(cream, gold));
-        root.addView(car, new LinearLayout.LayoutParams(-1, 180));
+        addImage();
 
-        addSection("بەشە سەرەکییەکان");
+        section("بەشە سەرەکییەکان");
 
-        addButton("⚙️  پارچەکانی مەکینە", () -> showParts());
+        grid = new GridLayout(this);
+        grid.setColumnCount(2);
+        root.addView(grid);
 
-        addButton("🔍  پشکنین و دۆزینەوەی کێشە",
+        addTile("⚙️", "پارچەکانی مەکینە",
+            () -> showParts());
+
+        addTile("🔍", "پشکنین و دۆزینەوەی کێشە",
             () -> showDiagnosis());
 
-        addButton("🔧  ڕێنمایی چاککردنەوە",
+        addTile("🔧", "ڕێنمایی چاککردنەوە",
             () -> showRepair());
 
-        addButton("🚘  زانیاری ئۆتۆمبێل",
+        addTile("🚙", "زانیاری ئۆتۆمبێل",
             () -> showVehicle());
 
-        addButton("ℹ️  دەربارەی Kurd Auto AI",
+        addTile("📚", "دەربارەی بەرنامە",
             () -> showAbout());
 
-        root.addView(makeText(
-            "KURDISTAN • KURD AUTO AI",
-            13, gold
-        ));
+        TextView footer = text(
+            "KURDISTAN  •  KURD AUTO AI",
+            14, GOLD
+        );
+        root.addView(footer);
     }
 
     void showVehicle() {
         setup("زانیاری ئۆتۆمبێل");
 
+        addImage();
+
         addCard("Jeep Grand Cherokee Laredo",
-            "مودێل: 2007\nمۆتۆڕ: 3.7L V6\nژمارەی سیلەندەر: 6\nسیستەمی سووتەمەنی: بەنزین\nڕەنگ: نەوتی تۆخ");
+            "مودێل: 2007\nمۆتۆڕ: 3.7L V6\nسیلەندەر: 6\nسووتەمەنی: بەنزین\nڕەنگ: نەوتی تۆخ");
 
         addButton("⬅️ گەڕانەوە", () -> showHome());
     }
@@ -201,11 +282,11 @@ public class MainActivity extends Activity {
         setup("پارچەکانی مەکینەی 3.7L V6");
 
         addCard("مەکینەی Jeep 3.7L V6",
-            "شەش سیلەندەر بە شێوەی V6\nهەموو پارچەکان بەپێی جۆری ئۆتۆمبێلەکەت");
+            "هەموو پارچە سەرەکییەکان بەپێی ئۆتۆمبێلەکەت.");
 
         for (int i = 0; i < parts.length; i++) {
             final int index = i;
-            addButton("⚙️  " + parts[i],
+            addButton(icons[i] + "   " + parts[i],
                 () -> showPartInfo(index));
         }
 
@@ -213,18 +294,15 @@ public class MainActivity extends Activity {
     }
 
     void showPartInfo(int index) {
-        setup(parts[index]);
+        setup("زانیاری پارچە");
 
-        addCard("ناوی پارچە",
-            parts[index]);
-
-        addCard("ئەرکی پارچە",
+        addCard(icons[index] + "  " + parts[index],
             descriptions[index]);
 
         addCard("ئاگاداری",
-            "پێش دەستکاریکردنی پارچەکە، ئۆتۆمبێل بوەستێنە و ڕێنمایی پاراستن جێبەجێ بکە.");
+            "پێش دەستکاریکردن، ئۆتۆمبێل بوەستێنە و ڕێنمایی پاراستن جێبەجێ بکە.");
 
-        addButton("⬅️ گەڕانەوە بۆ پارچەکان",
+        addButton("⬅️ پارچەکانی مەکینە",
             () -> showParts());
 
         addButton("🏠 سەرەتا",
@@ -234,28 +312,29 @@ public class MainActivity extends Activity {
     void showDiagnosis() {
         setup("پشکنین و دۆزینەوەی کێشە");
 
-        addCard("ڕێنمایی",
-            "کێشەی ئۆتۆمبێلەکەت بنووسە. وەک دەنگ، لەرزین، گەرمی یان کەمبوونی هێز.");
+        addCard("پشکنینی ئۆتۆمبێل",
+            "نیشانەکانی کێشەکەت بنووسە: دەنگ، لەرزین، گەرمی یان کەمبوونی هێز.");
 
         problemInput = new EditText(this);
+        problemInput.setTextColor(WHITE);
+        problemInput.setHintTextColor(GRAY);
         problemInput.setTextSize(17);
-        problemInput.setTextColor(dark);
-        problemInput.setHint("نیشانەکانی کێشەکە لێرە بنووسە...");
-        problemInput.setGravity(Gravity.TOP);
+        problemInput.setHint("نیشانەکانی کێشەکە بنووسە...");
         problemInput.setMinLines(4);
+        problemInput.setGravity(Gravity.TOP);
         problemInput.setPadding(15, 15, 15, 15);
-        problemInput.setBackground(background(cream, gold));
+        problemInput.setBackground(shape(CARD, GOLD, 20));
         root.addView(problemInput);
 
-        addButton("پشکنینی نیشانەکان",
+        addButton("🔍 پشکنینی نیشانەکان",
             () -> analyzeProblem());
 
-        addButton("⬅️ گەڕانەوە",
-            () -> showHome());
+        addButton("⬅️ گەڕانەوە", () -> showHome());
     }
 
     void analyzeProblem() {
-        String problem = problemInput.getText().toString().trim();
+        String problem =
+            problemInput.getText().toString().trim();
 
         if (problem.isEmpty()) {
             Toast.makeText(this,
@@ -264,12 +343,12 @@ public class MainActivity extends Activity {
             return;
         }
 
-        setup("ئەنجامی تۆمارکردنی کێشە");
+        setup("ئەنجامی پشکنین");
 
         addCard("نیشانەی تۆمارکراو", problem);
 
         addCard("هەنگاوی داهاتوو",
-            "پێویستە زانیاری زیاتر لەسەر کێشەکە وەربگیرێت. ئەم وەشانە هێشتا بە AI ی ئینتەرنێتی پەیوەست نییە.");
+            "بۆ دیاریکردنی هۆکاری کێشەکە پێویستە زانیاری زیاتر و پشکنینی ئۆتۆمبێل ئەنجام بدرێت. ئەم وەشانە هێشتا بە AI ی ئینتەرنێتی پەیوەست نییە.");
 
         addButton("گەڕانەوە بۆ پشکنین",
             () -> showDiagnosis());
@@ -282,31 +361,26 @@ public class MainActivity extends Activity {
         setup("ڕێنمایی چاککردنەوە");
 
         addCard("پاراستنی مەکینە",
-            "بەردەوامی لە پشکنینی ڕۆنی مەکینە، ئاستی شلەی ساردکەرەوە و فلتەری هەوا بکە.");
+            "پشکنینی ڕۆنی مەکینە، شلەی ساردکەرەوە و فلتەری هەوا.");
 
         addCard("سیستەمی ساردکردنەوە",
-            "ئەگەر پلەی گەرمی مەکینە زۆر بەرز بوو، ئۆتۆمبێل بوەستێنە و پێش کردنەوەی قاپی ڕادیاتۆر چاوەڕێی ساردبوونەوە بکە.");
+            "ئەگەر پلەی گەرمی مەکینە زۆر بەرز بوو، ئۆتۆمبێل بوەستێنە و چاوەڕێی ساردبوونەوە بکە.");
 
         addCard("سیستەمی کارەبا",
-            "ئەگەر چرای ئاگادارکردنەوەی باتری هەڵکرا، پشکنینی دینامۆ و سیستەمی کارەبا پێویستە.");
+            "پشکنینی باتری و دینامۆ لەلایەن میکانیکی شارەزا.");
 
-        addCard("ئاگاداری",
-            "چاککردنەوەی پارچە مەترسیدارەکان لەلایەن میکانیکی شارەزاوە ئەنجام بدرێت.");
-
-        addButton("⬅️ گەڕانەوە",
-            () -> showHome());
+        addButton("⬅️ گەڕانەوە", () -> showHome());
     }
 
     void showAbout() {
         setup("دەربارەی Kurd Auto AI");
 
         addCard("KURD AUTO AI",
-            "بەرنامەیەک بۆ زانیاری، پشکنین و ڕێنمایی پاراستنی ئۆتۆمبێل.");
+            "بەرنامەیەکی تایبەت بۆ زانیاری، پشکنین و ڕێنمایی ئۆتۆمبێل.");
 
         addCard("ئۆتۆمبێلی سەرەتایی",
-            "Jeep Grand Cherokee Laredo 2007\n3.7L V6 - 6 Cylinders");
+            "Jeep Grand Cherokee Laredo 2007\n3.7L V6 • 6 Cylinders");
 
-        addButton("⬅️ گەڕانەوە",
-            () -> showHome());
+        addButton("⬅️ گەڕانەوە", () -> showHome());
     }
 }
