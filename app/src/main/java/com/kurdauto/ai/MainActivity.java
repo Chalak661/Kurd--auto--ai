@@ -15,8 +15,24 @@ public class MainActivity extends Activity {
 
     LinearLayout main;
     int white = Color.WHITE;
-    int yellow = Color.rgb(255, 210, 0);
-    int dark = Color.rgb(15, 15, 15);
+    int green = Color.rgb(20, 115, 75);
+    int dark = Color.rgb(35, 45, 42);
+    int light = Color.rgb(240, 248, 244);
+
+    String[] parts = {
+        "🔩 بڵۆکی مەکینە - Engine Block",
+        "⚙️ پیستۆن - Piston",
+        "🔄 کرانک شافت - Crankshaft",
+        "⚙️ کام شافت - Camshaft",
+        "🔧 ڤاڵڤەکان - Valves",
+        "🛢️ پەمپی ڕۆن - Oil Pump",
+        "💧 پەمپی ئاو - Water Pump",
+        "⛽ سیستەمی سووتەمەنی - Fuel System",
+        "🌡️ سیستەمی ساردکردنەوە - Cooling System",
+        "⚡ بوجی - Spark Plugs",
+        "🔌 کویل - Ignition Coils",
+        "🌬️ مانیفۆڵدی هەوا - Intake Manifold"
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,12 +40,12 @@ public class MainActivity extends Activity {
         showHome();
     }
 
-    GradientDrawable bg(int color) {
-        GradientDrawable shape = new GradientDrawable();
-        shape.setColor(color);
-        shape.setCornerRadius(22);
-        shape.setStroke(2, yellow);
-        return shape;
+    GradientDrawable shape(int color) {
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(color);
+        bg.setCornerRadius(25);
+        bg.setStroke(2, Color.rgb(225, 235, 229));
+        return bg;
     }
 
     TextView text(String value, int size, int color) {
@@ -38,19 +54,20 @@ public class MainActivity extends Activity {
         t.setTextSize(size);
         t.setTextColor(color);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(12, 18, 12, 18);
+        t.setPadding(14, 18, 14, 18);
+        t.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         return t;
     }
 
     void setup(String title) {
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(dark);
+        scroll.setBackgroundColor(white);
 
         main = new LinearLayout(this);
         main.setOrientation(LinearLayout.VERTICAL);
         main.setPadding(18, 20, 18, 25);
 
-        TextView heading = text(title, 25, yellow);
+        TextView heading = text(title, 25, green);
         heading.setTypeface(null, Typeface.BOLD);
         main.addView(heading);
 
@@ -59,64 +76,102 @@ public class MainActivity extends Activity {
     }
 
     void addButton(String label, Runnable action) {
-        TextView b = text(label, 19, white);
-        b.setBackground(bg(Color.rgb(38, 38, 38)));
+        TextView b = text(label, 18, dark);
+        b.setBackground(shape(light));
 
         LinearLayout.LayoutParams p =
             new LinearLayout.LayoutParams(-1, -2);
-        p.setMargins(0, 9, 0, 9);
+        p.setMargins(0, 8, 0, 8);
 
         main.addView(b, p);
         b.setOnClickListener(v -> action.run());
     }
 
     void showHome() {
-        setup("Kurd Auto AI");
+        setup("KURD AUTO AI");
+
+        TextView logo = text("🚙", 55, green);
+        main.addView(logo);
+
+        TextView subtitle = text(
+            "زیرەکی دەستکردی ئۆتۆمبێل",
+            21, green);
+        subtitle.setTypeface(null, Typeface.BOLD);
+        main.addView(subtitle);
 
         main.addView(text(
-            "زیرەکی دەستکردی ئۆتۆمبیل",
-            20, yellow));
+            "Jeep Liberty 2007\nEngine 3.7L V6",
+            19, dark));
 
-        main.addView(text(
-            "🚙 Jeep Liberty 2007\n⚙️ Engine 3.7L V6",
-            22, white));
-
-        addButton("🔧 پارچەکانی مەکینە",
+        addButton("🔧  پارچەکانی مەکینە",
             () -> showParts());
 
-        addButton("🔍 دیاریکردنی کێشە",
+        addButton("🔍  دیاریکردنی کێشە",
             () -> showInfo("دیاریکردنی کێشە"));
 
-        addButton("🛠️ فێرکاری چاککردنەوە",
+        addButton("🛠️  فێرکاری چاککردنەوە",
             () -> showInfo("فێرکاری چاککردنەوە"));
 
-        addButton("🚗 هەڵبژاردنی ئۆتۆمبێل",
+        addButton("🚗  هەڵبژاردنی ئۆتۆمبێل",
             () -> showInfo("هەڵبژاردنی ئۆتۆمبێل"));
+
+        main.addView(text(
+            "Kurdistan • Kurd Auto AI",
+            14, green));
     }
 
     void showParts() {
         setup("پارچەکانی مەکینەی 3.7L V6");
 
-        String[] parts = {
-            "1. بڵۆکی مەکینە - Engine Block",
-            "2. پیستۆن - Piston",
-            "3. کرانک شافت - Crankshaft",
-            "4. کام شافت - Camshaft",
-            "5. ڤاڵڤەکان - Valves",
-            "6. پەمپی ڕۆن - Oil Pump",
-            "7. پەمپی ئاو - Water Pump",
-            "8. سیستەمی سووتەمەنی - Fuel System",
-            "9. سیستەمی ساردکردنەوە - Cooling System",
-            "10. بوجی - Spark Plugs",
-            "11. کویل - Ignition Coils",
-            "12. مانیفۆڵدی هەوا - Intake Manifold"
-        };
+        main.addView(text(
+            "پارچەی دڵخوازت هەڵبژێرە",
+            17, green));
 
         for (String part : parts) {
-            addButton(part, () -> showInfo(part));
+            addButton(part, () -> showPartInfo(part));
         }
 
-        addButton("⬅️ گەڕانەوە بۆ پەڕەی سەرەکی",
+        addButton("⬅️ گەڕانەوە بۆ سەرەتا",
+            () -> showHome());
+    }
+
+    void showPartInfo(String part) {
+        setup(part);
+
+        String info = "زانیاریی ئەم پارچەیە";
+
+        if (part.contains("پیستۆن")) {
+            info = "کاری پیستۆن: گۆڕینی هێزی سووتانەوە بۆ جووڵەی مکانیکی.\n\nنیشانەی کێشە: دەنگی نائاسایی، لاوازی مەکینە و بەکارهێنانی زۆری ڕۆن.";
+        } else if (part.contains("بوجی")) {
+            info = "کاری بوجی: دروستکردنی جرقە بۆ سووتاندنی تێکەڵەی هەوا و بەنزین.\n\nنیشانەی کێشە: لەرزینی مەکینە، دواکەوتنی وەڵامی گاز و سووتاندنی ناتەواو.";
+        } else if (part.contains("پەمپی ئاو")) {
+            info = "کاری پەمپی ئاو: گەڕاندنەوەی شلەی ساردکەرەوە لە سیستەمدا.\n\nنیشانەی کێشە: گەرمی زۆری مەکینە یان دەرچوونی شلەی ساردکەرەوە.";
+        } else if (part.contains("پەمپی ڕۆن")) {
+            info = "کاری پەمپی ڕۆن: گەیاندنی ڕۆن بە بەشە جووڵاوەکانی مەکینە.\n\nنیشانەی کێشە: کەمبوونی فشاری ڕۆن یان ئاگادارکەرەوەی ڕۆن.";
+        } else if (part.contains("کرانک")) {
+            info = "کاری کرانک شافت: گۆڕینی جووڵەی سەرەوخوارەوەی پیستۆن بۆ سووڕانەوە.\n\nنیشانەی کێشە: دەنگی نائاسایی و لەرزینی مەکینە.";
+        } else if (part.contains("کویل")) {
+            info = "کاری کویل: بەرزکردنەوەی ڤۆڵتاژ بۆ دروستکردنی جرقەی بوجی.\n\nنیشانەی کێشە: لەرزین، دابەزینی هێزی مەکینە و چرای Check Engine.";
+        } else if (part.contains("ساردکردنەوە")) {
+            info = "کاری سیستەمی ساردکردنەوە: پاراستنی پلەی گەرمی گونجاوی مەکینە.\n\nنیشانەی کێشە: بەرزبوونەوەی پلەی گەرمی و کەمبوونی شلەی ساردکەرەوە.";
+        } else if (part.contains("سووتەمەنی")) {
+            info = "کاری سیستەمی سووتەمەنی: گەیاندنی بەنزین بە مەکینە بە بڕی پێویست.\n\nنیشانەی کێشە: سەخت بوونی هەڵکردن و لاوازی مەکینە.";
+        } else if (part.contains("ڤاڵڤ")) {
+            info = "کاری ڤاڵڤەکان: کۆنترۆڵکردنی چوونەژوورەوەی هەوا و دەرچوونی گاز.\n\nنیشانەی کێشە: دەنگی نائاسایی و دابەزینی کارایی مەکینە.";
+        } else if (part.contains("مانیفۆڵد")) {
+            info = "کاری مانیفۆڵدی هەوا: دابەشکردنی هەوا بۆ سیلێندەرەکان.\n\nنیشانەی کێشە: هەڵمژینی هەوای زیادە و نائاسایی بوونی کارکردنی مەکینە.";
+        } else if (part.contains("کام شافت")) {
+            info = "کاری کام شافت: کۆنترۆڵکردنی کردنەوە و داخستنی ڤاڵڤەکان.\n\nنیشانەی کێشە: دەنگی نائاسایی و کەمبوونی هێزی مەکینە.";
+        } else if (part.contains("بڵۆک")) {
+            info = "کاری بڵۆکی مەکینە: جەستەی سەرەکیی مەکینەیە و سیلێندەرەکان لەخۆ دەگرێت.\n\nنیشانەی کێشە: دەرچوونی شلە یان ڕۆن و گەرمی زۆر.";
+        }
+
+        main.addView(text(info, 18, dark));
+
+        addButton("⬅️ گەڕانەوە بۆ پارچەکان",
+            () -> showParts());
+
+        addButton("🏠 پەڕەی سەرەکی",
             () -> showHome());
     }
 
@@ -124,11 +179,8 @@ public class MainActivity extends Activity {
         setup(name);
 
         main.addView(text(
-            "ئەم بەشە هێشتا لە قۆناغی دروستکردندایە.",
-            19, white));
-
-        addButton("⬅️ گەڕانەوە بۆ پارچەکان",
-            () -> showParts());
+            "ئەم بەشە لە قۆناغی دروستکردندایە.",
+            19, dark));
 
         addButton("🏠 پەڕەی سەرەکی",
             () -> showHome());
