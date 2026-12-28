@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -14,24 +15,46 @@ import android.widget.TextView;
 public class MainActivity extends Activity {
 
     LinearLayout main;
+
+    int gold = Color.rgb(190, 145, 35);
+    int dark = Color.rgb(45, 48, 45);
     int white = Color.WHITE;
-    int green = Color.rgb(20, 115, 75);
-    int dark = Color.rgb(35, 45, 42);
-    int light = Color.rgb(240, 248, 244);
+    int soft = Color.rgb(250, 247, 238);
 
     String[] parts = {
-        "🔩 بڵۆکی مەکینە - Engine Block",
-        "⚙️ پیستۆن - Piston",
-        "🔄 کرانک شافت - Crankshaft",
-        "⚙️ کام شافت - Camshaft",
-        "🔧 ڤاڵڤەکان - Valves",
-        "🛢️ پەمپی ڕۆن - Oil Pump",
-        "💧 پەمپی ئاو - Water Pump",
-        "⛽ سیستەمی سووتەمەنی - Fuel System",
-        "🌡️ سیستەمی ساردکردنەوە - Cooling System",
-        "⚡ بوجی - Spark Plugs",
-        "🔌 کویل - Ignition Coils",
-        "🌬️ مانیفۆڵدی هەوا - Intake Manifold"
+        "بڵۆکی مەکینە - Engine Block",
+        "پیستۆن - Piston",
+        "کرانک شافت - Crankshaft",
+        "کام شافت - Camshaft",
+        "ڤاڵڤەکان - Valves",
+        "پەمپی ڕۆن - Oil Pump",
+        "پەمپی ئاو - Water Pump",
+        "سیستەمی سووتەمەنی - Fuel System",
+        "سیستەمی ساردکردنەوە - Cooling System",
+        "بوجی - Spark Plugs",
+        "کویل - Ignition Coils",
+        "مانیفۆڵدی هەوا - Intake Manifold"
+    };
+
+    String[] icons = {
+        "⚙️", "🔩", "🔄", "⚙️",
+        "🔧", "🛢️", "💧", "⛽",
+        "🌡️", "⚡", "🔌", "🌬️"
+    };
+
+    String[] descriptions = {
+        "بڵۆکی مەکینە جەستەی سەرەکی مەکینەیە و سیلێندەرەکان لەخۆ دەگرێت.",
+        "پیستۆن هێزی سووتانەوە دەگۆڕێت بۆ جووڵەی مکانیکی.",
+        "کرانک شافت جووڵەی پیستۆن دەگۆڕێت بۆ سووڕانەوە.",
+        "کام شافت کردنەوە و داخستنی ڤاڵڤەکان کۆنترۆڵ دەکات.",
+        "ڤاڵڤەکان چوونەژوورەوەی هەوا و دەرچوونی گاز کۆنترۆڵ دەکەن.",
+        "پەمپی ڕۆن ڕۆن دەگەیەنێت بە بەشە جووڵاوەکانی مەکینە.",
+        "پەمپی ئاو شلەی ساردکەرەوە لە سیستەمدا دەخولێنێتەوە.",
+        "سیستەمی سووتەمەنی بەنزین دەگەیەنێت بە مەکینە.",
+        "سیستەمی ساردکردنەوە پلەی گەرمی مەکینە ڕێک دەخات.",
+        "بوجی جرقە دروست دەکات بۆ سووتاندنی تێکەڵەی هەوا و بەنزین.",
+        "کویل ڤۆڵتاژی پێویست بۆ جرقەی بوجی دابین دەکات.",
+        "مانیفۆڵدی هەوا هەوا دابەش دەکات بۆ سیلێندەرەکان."
     };
 
     @Override
@@ -40,149 +63,157 @@ public class MainActivity extends Activity {
         showHome();
     }
 
-    GradientDrawable shape(int color) {
+    GradientDrawable background(int color, int stroke) {
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(color);
-        bg.setCornerRadius(25);
-        bg.setStroke(2, Color.rgb(225, 235, 229));
+        bg.setCornerRadius(28);
+        bg.setStroke(2, stroke);
         return bg;
     }
 
-    TextView text(String value, int size, int color) {
+    TextView makeText(String value, int size, int color) {
         TextView t = new TextView(this);
         t.setText(value);
         t.setTextSize(size);
         t.setTextColor(color);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(14, 18, 14, 18);
-        t.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        t.setPadding(12, 14, 12, 14);
+        t.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         return t;
     }
 
     void setup(String title) {
         ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
         scroll.setBackgroundColor(white);
 
         main = new LinearLayout(this);
         main.setOrientation(LinearLayout.VERTICAL);
-        main.setPadding(18, 20, 18, 25);
+        main.setGravity(Gravity.CENTER_HORIZONTAL);
+        main.setPadding(20, 25, 20, 30);
 
-        TextView heading = text(title, 25, green);
-        heading.setTypeface(null, Typeface.BOLD);
+        TextView heading = makeText(title, 28, gold);
         main.addView(heading);
 
         scroll.addView(main);
         setContentView(scroll);
     }
 
-    void addButton(String label, Runnable action) {
-        TextView b = text(label, 18, dark);
-        b.setBackground(shape(light));
+    void addButton(String icon, String label, Runnable action) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(12, 10, 12, 10);
+        row.setBackground(background(soft, gold));
 
-        LinearLayout.LayoutParams p =
+        LinearLayout.LayoutParams params =
             new LinearLayout.LayoutParams(-1, -2);
-        p.setMargins(0, 8, 0, 8);
+        params.setMargins(0, 10, 0, 10);
 
-        main.addView(b, p);
-        b.setOnClickListener(v -> action.run());
+        TextView symbol = makeText(icon, 30, gold);
+        symbol.setBackground(background(white, gold));
+        row.addView(symbol, new LinearLayout.LayoutParams(75, 75));
+
+        TextView title = makeText(label, 19, gold);
+        title.setGravity(Gravity.CENTER);
+        row.addView(title, new LinearLayout.LayoutParams(
+            0, -2, 1
+        ));
+
+        main.addView(row, params);
+
+        row.setOnClickListener(v -> action.run());
     }
 
     void showHome() {
         setup("KURD AUTO AI");
 
-        TextView logo = text("🚙", 55, green);
-        main.addView(logo);
+        main.addView(makeText("🚙", 65, gold));
 
-        TextView subtitle = text(
+        main.addView(makeText(
             "زیرەکی دەستکردی ئۆتۆمبێل",
-            21, green);
-        subtitle.setTypeface(null, Typeface.BOLD);
-        main.addView(subtitle);
+            23, gold
+        ));
 
-        main.addView(text(
+        main.addView(makeText(
             "Jeep Liberty 2007\nEngine 3.7L V6",
-            19, dark));
+            21, dark
+        ));
 
-        addButton("🔧  پارچەکانی مەکینە",
+        addButton("🔧", "پارچەکانی مەکینە",
             () -> showParts());
 
-        addButton("🔍  دیاریکردنی کێشە",
-            () -> showInfo("دیاریکردنی کێشە"));
+        addButton("🔍", "دیاریکردنی کێشە",
+            () -> showInfo("دیاریکردنی کێشە",
+                "بەشی دیاریکردنی کێشە لە قۆناغی دروستکردندایە."));
 
-        addButton("🛠️  فێرکاری چاککردنەوە",
-            () -> showInfo("فێرکاری چاککردنەوە"));
+        addButton("🛠️", "فێرکاری چاککردنەوە",
+            () -> showInfo("فێرکاری چاککردنەوە",
+                "فێرکارییەکانی چاککردنەوە بەردەوام زیاد دەکرێن."));
 
-        addButton("🚗  هەڵبژاردنی ئۆتۆمبێل",
-            () -> showInfo("هەڵبژاردنی ئۆتۆمبێل"));
+        addButton("🚗", "هەڵبژاردنی ئۆتۆمبێل",
+            () -> showInfo("هەڵبژاردنی ئۆتۆمبێل",
+                "ئەم بەشە لە قۆناغی دروستکردندایە."));
 
-        main.addView(text(
-            "Kurdistan • Kurd Auto AI",
-            14, green));
+        main.addView(makeText(
+            "KURDISTAN • KURD AUTO AI",
+            15, gold
+        ));
     }
 
     void showParts() {
-        setup("پارچەکانی مەکینەی 3.7L V6");
+        setup("پارچەکانی مەکینە");
 
-        main.addView(text(
-            "پارچەی دڵخوازت هەڵبژێرە",
-            17, green));
+        main.addView(makeText(
+            "Jeep 3.7L V6",
+            21, dark
+        ));
 
-        for (String part : parts) {
-            addButton(part, () -> showPartInfo(part));
+        for (int i = 0; i < parts.length; i++) {
+            final int index = i;
+            addButton(icons[i], parts[i],
+                () -> showPartInfo(index));
         }
 
-        addButton("⬅️ گەڕانەوە بۆ سەرەتا",
+        addButton("⬅️", "گەڕانەوە بۆ سەرەتا",
             () -> showHome());
     }
 
-    void showPartInfo(String part) {
-        setup(part);
+    void showPartInfo(int index) {
+        setup(parts[index]);
 
-        String info = "زانیاریی ئەم پارچەیە";
+        main.addView(makeText(
+            icons[index], 75, gold
+        ));
 
-        if (part.contains("پیستۆن")) {
-            info = "کاری پیستۆن: گۆڕینی هێزی سووتانەوە بۆ جووڵەی مکانیکی.\n\nنیشانەی کێشە: دەنگی نائاسایی، لاوازی مەکینە و بەکارهێنانی زۆری ڕۆن.";
-        } else if (part.contains("بوجی")) {
-            info = "کاری بوجی: دروستکردنی جرقە بۆ سووتاندنی تێکەڵەی هەوا و بەنزین.\n\nنیشانەی کێشە: لەرزینی مەکینە، دواکەوتنی وەڵامی گاز و سووتاندنی ناتەواو.";
-        } else if (part.contains("پەمپی ئاو")) {
-            info = "کاری پەمپی ئاو: گەڕاندنەوەی شلەی ساردکەرەوە لە سیستەمدا.\n\nنیشانەی کێشە: گەرمی زۆری مەکینە یان دەرچوونی شلەی ساردکەرەوە.";
-        } else if (part.contains("پەمپی ڕۆن")) {
-            info = "کاری پەمپی ڕۆن: گەیاندنی ڕۆن بە بەشە جووڵاوەکانی مەکینە.\n\nنیشانەی کێشە: کەمبوونی فشاری ڕۆن یان ئاگادارکەرەوەی ڕۆن.";
-        } else if (part.contains("کرانک")) {
-            info = "کاری کرانک شافت: گۆڕینی جووڵەی سەرەوخوارەوەی پیستۆن بۆ سووڕانەوە.\n\nنیشانەی کێشە: دەنگی نائاسایی و لەرزینی مەکینە.";
-        } else if (part.contains("کویل")) {
-            info = "کاری کویل: بەرزکردنەوەی ڤۆڵتاژ بۆ دروستکردنی جرقەی بوجی.\n\nنیشانەی کێشە: لەرزین، دابەزینی هێزی مەکینە و چرای Check Engine.";
-        } else if (part.contains("ساردکردنەوە")) {
-            info = "کاری سیستەمی ساردکردنەوە: پاراستنی پلەی گەرمی گونجاوی مەکینە.\n\nنیشانەی کێشە: بەرزبوونەوەی پلەی گەرمی و کەمبوونی شلەی ساردکەرەوە.";
-        } else if (part.contains("سووتەمەنی")) {
-            info = "کاری سیستەمی سووتەمەنی: گەیاندنی بەنزین بە مەکینە بە بڕی پێویست.\n\nنیشانەی کێشە: سەخت بوونی هەڵکردن و لاوازی مەکینە.";
-        } else if (part.contains("ڤاڵڤ")) {
-            info = "کاری ڤاڵڤەکان: کۆنترۆڵکردنی چوونەژوورەوەی هەوا و دەرچوونی گاز.\n\nنیشانەی کێشە: دەنگی نائاسایی و دابەزینی کارایی مەکینە.";
-        } else if (part.contains("مانیفۆڵد")) {
-            info = "کاری مانیفۆڵدی هەوا: دابەشکردنی هەوا بۆ سیلێندەرەکان.\n\nنیشانەی کێشە: هەڵمژینی هەوای زیادە و نائاسایی بوونی کارکردنی مەکینە.";
-        } else if (part.contains("کام شافت")) {
-            info = "کاری کام شافت: کۆنترۆڵکردنی کردنەوە و داخستنی ڤاڵڤەکان.\n\nنیشانەی کێشە: دەنگی نائاسایی و کەمبوونی هێزی مەکینە.";
-        } else if (part.contains("بڵۆک")) {
-            info = "کاری بڵۆکی مەکینە: جەستەی سەرەکیی مەکینەیە و سیلێندەرەکان لەخۆ دەگرێت.\n\nنیشانەی کێشە: دەرچوونی شلە یان ڕۆن و گەرمی زۆر.";
-        }
+        main.addView(makeText(
+            descriptions[index], 21, dark
+        ));
 
-        main.addView(text(info, 18, dark));
+        main.addView(makeText(
+            "تێبینی: ئەم زانیارییانە بنەڕەتین و پشکنینی ئۆتۆمبێل پێویستە بۆ دیاریکردنی کێشە.",
+            17, gold
+        ));
 
-        addButton("⬅️ گەڕانەوە بۆ پارچەکان",
+        addButton("⬅️", "گەڕانەوە بۆ پارچەکان",
             () -> showParts());
 
-        addButton("🏠 پەڕەی سەرەکی",
+        addButton("🏠", "پەڕەی سەرەکی",
             () -> showHome());
     }
 
-    void showInfo(String name) {
-        setup(name);
+    void showInfo(String title, String description) {
+        setup(title);
 
-        main.addView(text(
-            "ئەم بەشە لە قۆناغی دروستکردندایە.",
-            19, dark));
+        main.addView(makeText(
+            "⚙️", 65, gold
+        ));
 
-        addButton("🏠 پەڕەی سەرەکی",
+        main.addView(makeText(
+            description, 21, dark
+        ));
+
+        addButton("🏠", "پەڕەی سەرەکی",
             () -> showHome());
     }
 }
